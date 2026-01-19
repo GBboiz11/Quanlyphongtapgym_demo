@@ -1,0 +1,96 @@
+﻿@model Quanlyphongtapgym.Data.HoaDon
+
+@{
+    ViewData["Title"] = "Chi tiết hóa đơn";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-info text-white d-flex justify-content-between">
+                    <h5 class="mb-0">Chi tiết hóa đơn</h5>
+                    <span>Mã HĐ: @Model.MaHoaDon</span>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-3">Ngày lập</dt>
+                        <dd class="col-sm-9">@Model.NgayLap.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                        <dt class="col-sm-3">Tổng tiền</dt>
+                        <dd class="col-sm-9">@Model.TongTien.ToString("N0") đ</dd>
+
+                        <dt class="col-sm-3">Học viên</dt>
+                        <dd class="col-sm-9">
+                            @Model.MaHocVienNavigation?.HoTen
+                            @if (!string.IsNullOrEmpty(Model.MaHocVienNavigation?.MaThe))
+                            {
+                                <span>(@Model.MaHocVienNavigation.MaThe)</span>
+                            }
+                        </dd>
+
+                        <dt class="col-sm-3">Nhân viên lập</dt>
+                        <dd class="col-sm-9">@Model.NguoiLapNavigation?.HoTen</dd>
+                    </dl>
+                </div>
+                <div class="card-footer d-flex flex-wrap gap-2">
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                        Quay lại danh sách
+                    </a>
+                    <a asp-action="Edit" asp-route-id="@Model.MaHoaDon"
+                       class="btn btn-primary btn-sm">
+                        Chỉnh sửa
+                    </a>
+                    <a asp-action="InHoaDon" asp-route-id="@Model.MaHoaDon"
+                       class="btn btn-outline-secondary btn-sm">
+                        In PDF
+                    </a>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h6 class="mb-0">Chi tiết sản phẩm</h6>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-sm table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th class="text-center">Số lượng</th>
+                                <th class="text-end">Đơn giá</th>
+                                <th class="text-end">Thành tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.ChiTietHoaDons != null && Model.ChiTietHoaDons.Any())
+                            {
+                                foreach (var ct in Model.ChiTietHoaDons)
+                                {
+                                    <tr>
+                                        <td>@ct.MaSanPhamNavigation?.TenSanPham</td>
+                                        <td class="text-center">@ct.SoLuong</td>
+                                        <td class="text-end">@ct.DonGia.ToString("N0") đ</td>
+                                        <td class="text-end">
+                                            @((ct.SoLuong * ct.DonGia).ToString("N0")) đ
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center py-3 text-muted">
+                                        Hóa đơn chưa có dòng sản phẩm nào.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

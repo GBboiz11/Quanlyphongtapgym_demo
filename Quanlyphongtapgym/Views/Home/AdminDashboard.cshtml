@@ -1,0 +1,191 @@
+﻿@model Quanlyphongtapgym.Models.ThongKeViewModel
+@using Quanlyphongtapgym.Data
+
+@{
+    ViewData["Title"] = "Trang quản trị";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    var tongDoanhThu = Model.DoanhThuGoiTapThangNay + Model.DoanhThuSanPhamThangNay;
+}
+
+<div class="container mt-4">
+    <!-- Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+        <div>
+            <h3 class="mb-1">Trang quản trị</h3>
+            <span class="text-muted">
+                Thống kê từ
+                <strong>@Model.TuNgay.ToString("dd/MM/yyyy")</strong>
+                đến
+                <strong>@Model.DenNgay.ToString("dd/MM/yyyy")</strong>
+            </span>
+        </div>
+
+        <div class="text-end">
+            <div class="small text-muted">Tổng doanh thu (gói tập + sản phẩm)</div>
+            <h4 class="mb-0 fw-bold text-success">
+                @tongDoanhThu.ToString("N0") đ
+            </h4>
+        </div>
+    </div>
+
+    <!-- Hàng 1: các KPI chính -->
+    <div class="row g-3 mb-3">
+        <!-- Học viên đang hoạt động -->
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <h6 class="text-muted mb-0">Học viên đang hoạt động</h6>
+                        <span class="badge bg-light text-primary">Member</span>
+                    </div>
+                    <h3 class="fw-bold text-primary mb-0">@Model.TongHocVienDangHoatDong</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hợp đồng còn hiệu lực -->
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <h6 class="text-muted mb-0">Hợp đồng còn hiệu lực</h6>
+                        <span class="badge bg-light text-success">Active</span>
+                    </div>
+                    <h3 class="fw-bold text-success mb-0">@Model.TongHopDongConHieuLuc</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doanh thu gói tập tháng này -->
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted mb-1">Doanh thu gói tập (tháng)</h6>
+                    <h4 class="fw-bold text-info mb-1">
+                        @Model.DoanhThuGoiTapThangNay.ToString("N0") đ
+                    </h4>
+                    <small class="text-muted">
+                        (@Model.TuNgay.ToString("dd/MM") - @Model.DenNgay.ToString("dd/MM"))
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doanh thu sản phẩm tháng này -->
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted mb-1">Doanh thu sản phẩm (tháng)</h6>
+                    <h4 class="fw-bold text-warning mb-1">
+                        @Model.DoanhThuSanPhamThangNay.ToString("N0") đ
+                    </h4>
+                    <small class="text-muted">
+                        (@Model.TuNgay.ToString("dd/MM") - @Model.DenNgay.ToString("dd/MM"))
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hàng 2: check-in & ghi chú -->
+    <div class="row g-3 mb-4">
+        <!-- Lượt check-in hôm nay -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <h6 class="text-muted mb-0">Lượt check-in hôm nay</h6>
+                        <span class="badge bg-light text-secondary">
+                            @DateTime.Today.ToString("dd/MM/yyyy")
+                        </span>
+                    </div>
+                    <h3 class="fw-bold text-secondary mb-0">@Model.LuotCheckInHomNay</h3>
+                    <small class="text-muted">
+                        Số lượt vào phòng gym trong ngày.
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ghi chú / nhắc việc -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted mb-2">Ghi chú / Nhắc việc</h6>
+                    <ul class="mb-0">
+                        <li>Bám sát chỉ tiêu doanh thu gói tập và sản phẩm.</li>
+                        <li>Kiểm tra học viên sắp/đã hết hạn để tư vấn gia hạn.</li>
+                        <li>Theo dõi lịch làm việc, ca trực của nhân viên.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hợp đồng gần đây -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="card-title mb-0">Hợp đồng gần đây</h5>
+                <small class="text-muted">
+                    Danh sách các hợp đồng mới nhất
+                </small>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Học viên</th>
+                            <th>Gói tập</th>
+                            <th>Ngày bắt đầu</th>
+                            <th>Ngày kết thúc</th>
+                            <th>Trạng thái</th>
+                            <th class="text-end">Tổng tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.HopDongGanDay != null && Model.HopDongGanDay.Any())
+                        {
+                            foreach (var hd in Model.HopDongGanDay)
+                            {
+                                <tr>
+                                    <td>@hd.MaHocVienNavigation?.HoTen</td>
+                                    <td>@hd.MaGoiTapNavigation?.TenGoiTap</td>
+                                    <td>@hd.NgayBatDau.ToString("dd/MM/yyyy")</td>
+                                    <td>@hd.NgayKetThuc.ToString("dd/MM/yyyy")</td>
+                                    <td>
+                                        @if (hd.TrangThai == "Đang hoạt động")
+                                        {
+                                            <span class="badge bg-success">Đang hoạt động</span>
+                                        }
+                                        else if (hd.TrangThai == "Hết hạn")
+                                        {
+                                            <span class="badge bg-secondary">Hết hạn</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-light text-dark">@hd.TrangThai</span>
+                                        }
+                                    </td>
+                                    <td class="text-end">
+                                        @hd.TongTien.ToString("N0") đ
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-3">
+                                    Chưa có dữ liệu hợp đồng gần đây.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

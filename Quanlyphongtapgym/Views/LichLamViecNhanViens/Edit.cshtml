@@ -1,0 +1,67 @@
+﻿@model Quanlyphongtapgym.Data.LichLamViecNhanVien
+
+@{
+    ViewData["Title"] = "Chỉnh sửa lịch làm việc";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">Chỉnh sửa lịch làm việc</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        <input type="hidden" asp-for="MaLich" />
+
+                        <div class="mb-3">
+                            <label asp-for="MaNhanVien" class="form-label">Nhân viên</label>
+                            <select asp-for="MaNhanVien"
+                                    class="form-select"
+                                    asp-items="ViewBag.MaNhanVien"></select>
+                            <span asp-validation-for="MaNhanVien" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="NgayLam" class="form-label">Ngày làm</label>
+                            <input asp-for="NgayLam" class="form-control" type="date" />
+                            <span asp-validation-for="NgayLam" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="MaCa" class="form-label">Ca làm</label>
+                            <select asp-for="MaCa"
+                                    class="form-select"
+                                    asp-items="ViewBag.MaCa"></select>
+                            <span asp-validation-for="MaCa" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="GhiChu" class="form-label">Ghi chú</label>
+                            <input asp-for="GhiChu" class="form-control" />
+                            <span asp-validation-for="GhiChu" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                Quay lại danh sách
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                Lưu thay đổi
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

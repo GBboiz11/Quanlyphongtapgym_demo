@@ -1,0 +1,138 @@
+﻿@model IEnumerable<Quanlyphongtapgym.Data.LichSuRaVao>
+@using Microsoft.AspNetCore.Http
+@using System.Linq
+
+@{
+    var role = Context.Session.GetString("Role");
+    Layout = role == "Admin"
+        ? "~/Views/Shared/_AdminLayout.cshtml"
+        : "~/Views/Shared/_Layout.cshtml";
+
+    ViewData["Title"] = "Điểm danh / Quét thẻ";
+
+    var today = DateTime.Today;
+    var soLuotHomNay = Model?.Count(x => x.ThoiGianVao.Date == today) ?? 0;
+}
+
+<div class="container mt-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h3 class="mb-1">Điểm danh / Quét thẻ</h3>
+            <small class="text-muted">
+                Đưa thẻ lại gần đầu đọc hoặc nhập mã thẻ để check-in.
+            </small>
+        </div>
+
+        <div class="text-end">
+            <div class="small text-muted">Lượt check-in hôm nay</div>
+            <h4 class="mb-0 fw-bold text-primary">@soLuotHomNay</h4>
+            <small class="text-muted">@today.ToString("dd/MM/yyyy")</small>
+        </div>
+    </div>
+
+    <!-- Thông báo -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row g-3">
+        <!-- Khối quét thẻ -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Quét thẻ / Nhập mã thẻ</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="CheckIn" method="post">
+                        <div asp-validation-summary="All" class="text-danger mb-2"></div>
+
+                        <div class="mb-3">
+                            <label for="maThe" class="form-label">Mã thẻ học viên</label>
+                            <input type="text"
+                                   name="maThe"
+                                   id="maThe"
+                                   class="form-control form-control-lg"
+                                   placeholder="Quét thẻ hoặc nhập mã thẻ..."
+                                   autofocus />
+                            <small class="text-muted">
+                                Sau khi quét thẻ, hệ thống sẽ tự ghi nhận thời gian check-in.
+                            </small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Check-in
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Khối lịch sử check-in gần đây -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-0">Các lượt check-in gần đây</h5>
+                        <small class="text-muted">
+                            Hiển thị theo thời gian mới nhất.
+                        </small>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Thời gian</th>
+                                    <th>Mã thẻ</th>
+                                    <th>Họ tên</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model != null && Model.Any())
+                                {
+                                    foreach (var item in Model.OrderByDescending(x => x.ThoiGianVao))
+                                    {
+                                        <tr>
+                                            <td>@item.ThoiGianVao.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                                            <td>@item.MaHocVienNavigation?.MaThe</td>
+                                            <td>@item.MaHocVienNavigation?.HoTen</td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="3" class="text-center text-muted py-3">
+                                            Chưa có lượt check-in nào.
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                @* Nếu sau này muốn phân trang thì thêm footer ở đây *@
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Sau khi load xong trang, auto focus vào ô mã thẻ
+        document.getElementById("maThe")?.focus();
+    </script>
+}

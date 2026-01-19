@@ -1,0 +1,83 @@
+﻿@model IEnumerable<Quanlyphongtapgym.Data.SanPham>
+
+@{
+    ViewData["Title"] = "Sản phẩm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Danh sách sản phẩm</h5>
+            <a asp-controller="SanPhams" asp-action="Create"
+               class="btn btn-primary btn-sm">
+                + Thêm sản phẩm
+            </a>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Tên sản phẩm</th>
+                            <th class="text-end">Đơn giá</th>
+                            <th class="text-center">Số lượng tồn</th>
+                            <th class="text-center">Đang kinh doanh</th>
+                            <th class="text-end">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.TenSanPham</td>
+
+                                    <td class="text-end">
+                                        @(item.DonGia.ToString("N0") + " đ")
+                                    </td>
+
+                                    <td class="text-center">
+                                        @item.SoLuongTon
+                                    </td>
+
+                                    <td class="text-center">
+                                        @if (item.DangKinhDoanh)
+                                        {
+                                            <span class="badge bg-success">Đang kinh doanh</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Ngưng kinh doanh</span>
+                                        }
+                                    </td>
+
+                                    <td class="text-end">
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a asp-action="Details" asp-route-id="@item.MaSanPham"
+                                               class="btn btn-outline-info">Chi tiết</a>
+                                            <a asp-action="Edit" asp-route-id="@item.MaSanPham"
+                                               class="btn btn-outline-primary">Sửa</a>
+                                            <a asp-action="Delete" asp-route-id="@item.MaSanPham"
+                                               class="btn btn-outline-danger">Xóa</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center py-4 text-muted">
+                                    Chưa có sản phẩm nào.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

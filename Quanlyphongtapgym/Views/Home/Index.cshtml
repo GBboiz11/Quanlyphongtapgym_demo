@@ -1,0 +1,26 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    ViewData["Title"] = "Home Page";
+    var role = HttpContextAccessor.HttpContext?.Session.GetString("Role");
+}
+
+<h1>Hệ thống quản lý phòng tập GYM</h1>
+<p>Quản lý học viên, gói tập, quét thẻ ra vào, bán sản phẩm và thống kê doanh thu.</p>
+
+@if (string.IsNullOrEmpty(role))
+{
+    <p>
+        Vui lòng <a asp-controller="TaiKhoan" asp-action="DangNhap">đăng nhập</a> để sử dụng các chức năng quản lý.
+    </p>
+}
+else
+{
+    <ul>
+        <li><a asp-controller="HocViens" asp-action="Index">Quản lý học viên</a></li>
+        <li><a asp-controller="HopDongGoiTaps" asp-action="Index">Quản lý gói tập đã đăng ký</a></li>
+        <li><a asp-controller="DiemDanh" asp-action="Index">Điểm danh (quét thẻ)</a></li>
+        <li><a asp-controller="ThongKe" asp-action="Index">Thống kê tổng quan</a></li>
+    </ul>
+}

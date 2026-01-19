@@ -1,0 +1,61 @@
+﻿@model Quanlyphongtapgym.Data.GoiTap
+
+@{
+    ViewData["Title"] = "Tạo gói tập";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Thêm gói tập mới</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="TenGoiTap" class="form-label"></label>
+                            <input asp-for="TenGoiTap" class="form-control" placeholder="Nhập tên gói tập..." />
+                            <span asp-validation-for="TenGoiTap" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="SoNgay" class="form-label"></label>
+                            <input asp-for="SoNgay" class="form-control" placeholder="Số ngày hiệu lực..." />
+                            <span asp-validation-for="SoNgay" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="DonGia" class="form-label"></label>
+                            <input asp-for="DonGia" class="form-control" placeholder="Đơn giá (VNĐ)..." />
+                            <span asp-validation-for="DonGia" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="MoTa" class="form-label"></label>
+                            <textarea asp-for="MoTa" class="form-control" rows="3" placeholder="Mô tả gói tập..."></textarea>
+                            <span asp-validation-for="MoTa" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                Quay lại danh sách
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                Lưu gói tập
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

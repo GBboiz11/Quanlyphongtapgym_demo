@@ -1,0 +1,46 @@
+﻿@model Quanlyphongtapgym.Data.HopDongGoiTap
+@{
+    ViewData["Title"] = "Chuyển nhượng hợp đồng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Chuyển nhượng hợp đồng</h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-3">
+                        Hợp đồng <strong>@Model.MaHopDong</strong> – gói
+                        <strong>@Model.MaGoiTapNavigation?.TenGoiTap</strong><br />
+                        Học viên hiện tại:
+                        <strong>@Model.MaHocVienNavigation?.HoTen</strong>
+                    </p>
+
+                    <form asp-action="ChuyenNhuong" method="post">
+                        <input type="hidden" name="id" value="@Model.MaHopDong" />
+
+                        <div class="mb-4">
+                            <label class="form-label">Học viên nhận hợp đồng</label>
+                            <select name="MaHocVienMoi" class="form-select"
+                                    asp-items="@(ViewData["MaHocVienMoi"] as SelectList)">
+                            </select>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Details" asp-route-id="@Model.MaHopDong"
+                               class="btn btn-outline-secondary">
+                                Hủy
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                Lưu chuyển nhượng
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

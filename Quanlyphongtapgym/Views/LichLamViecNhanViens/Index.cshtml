@@ -1,0 +1,68 @@
+﻿@model IEnumerable<Quanlyphongtapgym.Data.LichLamViecNhanVien>
+
+@{
+    ViewData["Title"] = "Lịch làm việc nhân viên";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Lịch làm việc nhân viên</h5>
+            <a asp-action="Create" class="btn btn-primary btn-sm">
+                + Thêm lịch làm việc
+            </a>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Ngày làm</th>
+                            <th>Ca</th>
+                            <th>Ghi chú</th>
+                            <th>Nhân viên</th>
+                            <th class="text-end">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model.OrderBy(l => l.NgayLam))
+                            {
+                                <tr>
+                                    <td>@item.NgayLam.ToString("dd/MM/yyyy")</td>
+                                    <td>@item.MaCa</td>
+                                    <td>@item.GhiChu</td>
+                                    <td>@item.MaNhanVienNavigation?.HoTen</td>
+                                    <td class="text-end">
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a asp-action="Details"
+                                               asp-route-id="@item.MaLich"
+                                               class="btn btn-outline-info">Chi tiết</a>
+                                            <a asp-action="Edit"
+                                               asp-route-id="@item.MaLich"
+                                               class="btn btn-outline-primary">Sửa</a>
+                                            <a asp-action="Delete"
+                                               asp-route-id="@item.MaLich"
+                                               class="btn btn-outline-danger">Xóa</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center py-4 text-muted">
+                                    Chưa có lịch làm việc nào.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

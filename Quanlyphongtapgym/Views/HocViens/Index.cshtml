@@ -1,0 +1,106 @@
+﻿@model IEnumerable<Quanlyphongtapgym.Data.HocVien>
+@using Microsoft.AspNetCore.Http
+
+@{
+    var role = Context.Session.GetString("Role");
+    Layout = role == "Admin"
+        ? "~/Views/Shared/_AdminLayout.cshtml"
+        : "~/Views/Shared/_Layout.cshtml";
+
+    ViewData["Title"] = "Học viên";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Danh sách học viên</h5>
+
+            <div class="d-flex">
+                <form asp-action="Index" method="get" class="d-flex me-2" style="max-width: 420px;">
+                    <input type="text"
+                           name="search"
+                           value="@ViewBag.Search"
+                           class="form-control me-2"
+                           placeholder="Tìm theo tên / SĐT / mã thẻ" />
+                    <button type="submit" class="btn btn-outline-secondary">
+                        Tìm
+                    </button>
+                </form>
+
+                <a asp-action="Create" class="btn btn-primary">
+                    + Thêm học viên
+                </a>
+            </div>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Họ tên</th>
+                            <th>Giới tính</th>
+                            <th>Số điện thoại</th>
+                            <th>Email</th>
+                            <th>Địa chỉ</th>
+                            <th>Mã thẻ</th>
+                            <th>Trạng thái</th>
+                            <th>Ngày tạo</th>
+                            <th class="text-end">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.HoTen</td>
+                                    <td>@item.GioiTinh</td>
+                                    <td>@item.SoDienThoai</td>
+                                    <td>@item.Email</td>
+                                    <td>@item.DiaChi</td>
+                                    <td>@item.MaThe</td>
+                                    <td>
+                                        @* Nếu bạn có quy ước giá trị trạng thái, có thể thêm badge *@
+                                        @if (!string.IsNullOrEmpty(item.TrangThai) && item.TrangThai.Contains("ngừng", System.StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <span class="badge bg-secondary">@item.TrangThai</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success">@item.TrangThai</span>
+                                        }
+                                    </td>
+                                    <td>@item.NgayTao.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td class="text-end">
+                                        <a asp-action="Edit" asp-route-id="@item.MaHocVien"
+                                           class="btn btn-sm btn-outline-primary me-1">
+                                            Sửa
+                                        </a>
+                                        <a asp-action="Details" asp-route-id="@item.MaHocVien"
+                                           class="btn btn-sm btn-outline-info me-1">
+                                            Chi tiết
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.MaHocVien"
+                                           class="btn btn-sm btn-outline-danger">
+                                            Xóa
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="9" class="text-center py-4 text-muted">
+                                    Chưa có học viên nào.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

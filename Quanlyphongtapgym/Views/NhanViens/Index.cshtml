@@ -1,0 +1,88 @@
+﻿@model IEnumerable<Quanlyphongtapgym.ViewModels.NhanVienTrangThaiViewModel>
+
+@{
+    ViewData["Title"] = "Nhân viên";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Danh sách nhân viên</h5>
+            <a asp-action="Create" class="btn btn-primary btn-sm">
+                + Thêm nhân viên
+            </a>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Họ tên</th>
+                            <th>Số điện thoại</th>
+                            <th>Email</th>
+                            <th>Chức vụ</th>
+                            <th class="text-center">Trạng thái</th>
+                            <th>Ngày tạo</th>
+                            <th class="text-end">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.NhanVien.HoTen</td>
+                                    <td>@item.NhanVien.SoDienThoai</td>
+                                    <td>@item.NhanVien.Email</td>
+                                    <td>@item.NhanVien.ChucVu</td>
+                                    <td class="text-center">
+                                        @* Hiển thị trạng thái dạng badge *@
+                                        @if (item.TrangThaiHienTai == "Đang làm")
+                                        {
+                                            <span class="badge bg-success">Đang làm</span>
+                                        }
+                                        else if (item.TrangThaiHienTai == "Nghỉ")
+                                        {
+                                            <span class="badge bg-secondary">Nghỉ</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                @item.TrangThaiHienTai
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>@item.NhanVien.NgayTao.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td class="text-end">
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a asp-action="Details"
+                                               asp-route-id="@item.NhanVien.MaNhanVien"
+                                               class="btn btn-outline-info">Chi tiết</a>
+                                            <a asp-action="Edit"
+                                               asp-route-id="@item.NhanVien.MaNhanVien"
+                                               class="btn btn-outline-primary">Sửa</a>
+                                            <a asp-action="Delete"
+                                               asp-route-id="@item.NhanVien.MaNhanVien"
+                                               class="btn btn-outline-danger">Xóa</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center py-4 text-muted">
+                                    Chưa có nhân viên nào.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

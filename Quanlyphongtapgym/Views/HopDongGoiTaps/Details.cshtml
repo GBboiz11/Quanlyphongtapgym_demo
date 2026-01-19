@@ -1,0 +1,131 @@
+﻿@model Quanlyphongtapgym.Data.HopDongGoiTap
+
+@{
+    ViewData["Title"] = "Chi tiết hợp đồng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-info text-white d-flex justify-content-between">
+                    <h5 class="mb-0">Chi tiết hợp đồng gói tập</h5>
+                    <span>Mã HĐ: @Model.MaHopDong</span>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-3">Học viên</dt>
+                        <dd class="col-sm-9">@Model.MaHocVienNavigation?.HoTen</dd>
+
+                        <dt class="col-sm-3">Gói tập</dt>
+                        <dd class="col-sm-9">@Model.MaGoiTapNavigation?.TenGoiTap</dd>
+
+                        <dt class="col-sm-3">Khuyến mãi</dt>
+                        <dd class="col-sm-9">@Model.MaKhuyenMaiNavigation?.TenKhuyenMai</dd>
+
+                        <dt class="col-sm-3">Ngày bắt đầu</dt>
+                        <dd class="col-sm-9">@Model.NgayBatDau.ToString("dd/MM/yyyy")</dd>
+
+                        <dt class="col-sm-3">Ngày kết thúc</dt>
+                        <dd class="col-sm-9">@Model.NgayKetThuc.ToString("dd/MM/yyyy")</dd>
+
+                        <dt class="col-sm-3">Tổng tiền</dt>
+                        <dd class="col-sm-9">@Model.TongTien.ToString("N0") đ</dd>
+
+                        <dt class="col-sm-3">Trạng thái</dt>
+                        <dd class="col-sm-9">@Model.TrangThai</dd>
+
+                        <dt class="col-sm-3">Ngày tạo</dt>
+                        <dd class="col-sm-9">@Model.NgayTao.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                        <dt class="col-sm-3">Người tạo</dt>
+                        <dd class="col-sm-9">@Model.NguoiTaoNavigation?.HoTen</dd>
+                    </dl>
+                </div>
+                <div class="card-footer d-flex flex-wrap gap-2">
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                        Quay về danh sách
+                    </a>
+                    <a asp-action="Edit" asp-route-id="@Model.MaHopDong"
+                       class="btn btn-primary btn-sm">
+                        Chỉnh sửa
+                    </a>
+                    <form asp-action="Cancel" asp-route-id="@Model.MaHopDong"
+                          method="post" class="d-inline"
+                          onsubmit="return confirm('Bạn chắc chắn muốn hủy hợp đồng này?');">
+                        <button type="submit" class="btn btn-danger btn-sm">
+                            Hủy hợp đồng
+                        </button>
+                    </form>
+                    <a asp-action="GiaHan" asp-route-id="@Model.MaHopDong"
+                       class="btn btn-success btn-sm">
+                        Gia hạn
+                    </a>
+                    <a asp-action="NangCap" asp-route-id="@Model.MaHopDong"
+                       class="btn btn-warning btn-sm">
+                        Nâng cấp gói tập
+                    </a>
+                    <a asp-action="ChuyenNhuong" asp-route-id="@Model.MaHopDong"
+                       class="btn btn-info btn-sm">
+                        Chuyển nhượng
+                    </a>
+                    <a asp-action="InHopDong" asp-route-id="@Model.MaHopDong"
+                       class="btn btn-outline-secondary btn-sm">
+                        In HĐ
+                    </a>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Lịch tập học viên</h5>
+                    <a asp-controller="LichTapHocViens"
+                       asp-action="Create"
+                       asp-route-maHopDong="@Model.MaHopDong"
+                       class="btn btn-sm btn-primary">
+                        + Thêm lịch tập
+                    </a>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-sm table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Ngày tập</th>
+                                <th>Giờ bắt đầu</th>
+                                <th>Giờ kết thúc</th>
+                                <th>Ghi chú</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.LichTapHocViens != null && Model.LichTapHocViens.Any())
+                            {
+                                foreach (var lich in Model.LichTapHocViens
+                                .OrderBy(l => l.NgayTap)
+                                .ThenBy(l => l.GioBatDau))
+                                {
+                                    <tr>
+                                        <td>@lich.NgayTap.ToString("dd/MM/yyyy")</td>
+                                        <td>@lich.GioBatDau</td>
+                                        <td>@lich.GioKetThuc</td>
+                                        <td>@lich.GhiChu</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center py-3 text-muted">
+                                        Chưa có lịch tập nào cho hợp đồng này.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

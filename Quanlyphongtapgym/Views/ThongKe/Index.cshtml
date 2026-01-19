@@ -1,0 +1,214 @@
+﻿@model Quanlyphongtapgym.Models.ThongKeViewModel
+
+@{
+    ViewData["Title"] = "Thống kê";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <!-- Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+        <div>
+            <h3 class="mb-1">Thống kê tổng quan</h3>
+            <div class="text-muted">
+                Tháng @Model.TuNgay.ToString("MM/yyyy")
+                <span class="badge bg-light text-dark ms-1">
+                    từ @Model.TuNgay.ToString("dd/MM/yyyy") đến @Model.DenNgay.ToString("dd/MM/yyyy")
+                </span>
+            </div>
+        </div>
+
+        @* Nếu sau này có filter theo khoảng ngày thì thêm form ở đây *@
+    </div>
+
+    <!-- Hàng 1: các KPI chính -->
+    <div class="row g-3">
+        <div class="col-md-3 col-sm-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="small text-muted mb-1">Học viên đang hoạt động</div>
+                    <h3 class="card-title mb-0 text-primary">
+                        @Model.TongHocVienDangHoatDong
+                    </h3>
+                </div>
+                <div class="card-footer bg-white border-0 text-center small text-muted">
+                    Thành viên còn hiệu lực
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="small text-muted mb-1">Hợp đồng còn hiệu lực</div>
+                    <h3 class="card-title mb-0 text-success">
+                        @Model.TongHopDongConHieuLuc
+                    </h3>
+                </div>
+                <div class="card-footer bg-white border-0 text-center small text-muted">
+                    Tính tại thời điểm hiện tại
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="small text-muted mb-1">Doanh thu gói tập (tháng)</div>
+                    <h4 class="card-title mb-0 text-info">
+                        @Model.DoanhThuGoiTapThangNay.ToString("N0") đ
+                    </h4>
+                </div>
+                <div class="card-footer bg-white border-0 text-center small text-muted">
+                    Từ các hợp đồng gói tập
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="small text-muted mb-1">Doanh thu sản phẩm (tháng)</div>
+                    <h4 class="card-title mb-0 text-warning">
+                        @Model.DoanhThuSanPhamThangNay.ToString("N0") đ
+                    </h4>
+                </div>
+                <div class="card-footer bg-white border-0 text-center small text-muted">
+                    Bán lẻ tại quầy
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hàng 2: lượt check-in -->
+    <div class="row g-3 mt-1">
+        <div class="col-md-3 col-sm-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="small text-muted mb-1">Lượt check-in hôm nay</div>
+                    <h3 class="card-title mb-0 text-secondary">
+                        @Model.LuotCheckInHomNay
+                    </h3>
+                </div>
+                <div class="card-footer bg-white border-0 text-center small text-muted">
+                    Tính theo ngày hiện tại
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hàng 3: biểu đồ + tóm tắt -->
+    <div class="row g-3 mt-4">
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0">Cơ cấu doanh thu tháng này</h5>
+                    <small class="text-muted">
+                        Tỷ lệ giữa doanh thu gói tập và doanh thu sản phẩm
+                    </small>
+                </div>
+                <div class="card-body">
+                    <canvas id="revenuePieChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0">Tóm tắt doanh thu</h5>
+                </div>
+                <div class="card-body">
+                    @{
+                        var tongDoanhThu = Model.DoanhThuGoiTapThangNay + Model.DoanhThuSanPhamThangNay;
+                        var tyLeGoiTap = tongDoanhThu > 0
+                        ? (Model.DoanhThuGoiTapThangNay / tongDoanhThu * 100)
+                        : 0;
+                        var tyLeSanPham = tongDoanhThu > 0
+                        ? (Model.DoanhThuSanPhamThangNay / tongDoanhThu * 100)
+                        : 0;
+                    }
+
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>Doanh thu gói tập</span>
+                            <span class="fw-semibold text-info">
+                                @Model.DoanhThuGoiTapThangNay.ToString("N0") đ
+                                <small class="text-muted">
+                                    (@tyLeGoiTap.ToString("0.0")%)
+                                </small>
+                            </span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>Doanh thu sản phẩm</span>
+                            <span class="fw-semibold text-warning">
+                                @Model.DoanhThuSanPhamThangNay.ToString("N0") đ
+                                <small class="text-muted">
+                                    (@tyLeSanPham.ToString("0.0")%)
+                                </small>
+                            </span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span style="font-weight:600;">Tổng doanh thu tháng</span>
+                            <span class="fw-bold">
+                                @tongDoanhThu.ToString("N0") đ
+                            </span>
+                        </li>
+                    </ul>
+
+                    <small class="text-muted d-block mt-3">
+                        * Số liệu thống kê theo khoảng thời gian đã chọn.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // ĐỔI decimal C# sang số JS – dùng InvariantCulture để tránh lỗi dấu phẩy
+        const doanhThuGoiTap = parseFloat("@Model.DoanhThuGoiTapThangNay.ToString(System.Globalization.CultureInfo.InvariantCulture)");
+        const doanhThuSanPham = parseFloat("@Model.DoanhThuSanPhamThangNay.ToString(System.Globalization.CultureInfo.InvariantCulture)");
+
+        const ctx = document.getElementById('revenuePieChart').getContext('2d');
+
+        const revenuePie = new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['Gói tập', 'Sản phẩm'],
+                datasets: [{
+                    data: [doanhThuGoiTap, doanhThuSanPham],
+                    backgroundColor: [
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(255, 206, 86, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                const value = context.parsed;
+                                return context.label + ': ' +
+                                    value.toLocaleString('vi-VN') + ' đ';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+}

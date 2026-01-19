@@ -1,0 +1,68 @@
+﻿@model Quanlyphongtapgym.Data.KhuyenMai
+
+@{
+    ViewData["Title"] = "Thêm khuyến mãi";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Thêm khuyến mãi mới</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="TenKhuyenMai" class="form-label">Tên khuyến mãi</label>
+                            <input asp-for="TenKhuyenMai" class="form-control" />
+                            <span asp-validation-for="TenKhuyenMai" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PhanTramGiam" class="form-label">Phần trăm giảm (%)</label>
+                            <input asp-for="PhanTramGiam" class="form-control" />
+                            <span asp-validation-for="PhanTramGiam" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="SoTienGiam" class="form-label">Số tiền giảm (đ)</label>
+                            <input asp-for="SoTienGiam" class="form-control" />
+                            <span asp-validation-for="SoTienGiam" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="NgayBatDau" class="form-label">Ngày bắt đầu</label>
+                            <input asp-for="NgayBatDau" class="form-control" type="date" />
+                            <span asp-validation-for="NgayBatDau" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="NgayKetThuc" class="form-label">Ngày kết thúc</label>
+                            <input asp-for="NgayKetThuc" class="form-control" type="date" />
+                            <span asp-validation-for="NgayKetThuc" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                Quay lại danh sách
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                Lưu khuyến mãi
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

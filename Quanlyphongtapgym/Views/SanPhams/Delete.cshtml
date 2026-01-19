@@ -1,0 +1,52 @@
+﻿@model Quanlyphongtapgym.Data.SanPham
+
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">Xóa sản phẩm</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-danger fw-bold">
+                        Bạn có chắc chắn muốn xóa sản phẩm này không?
+                    </p>
+                    <hr />
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Tên sản phẩm</dt>
+                        <dd class="col-sm-8">@Model.TenSanPham</dd>
+
+                        <dt class="col-sm-4">Đơn giá</dt>
+                        <dd class="col-sm-8">
+                            @(Model.DonGia.ToString("N0") + " đ")
+                        </dd>
+
+                        <dt class="col-sm-4">Số lượng tồn</dt>
+                        <dd class="col-sm-8">@Model.SoLuongTon</dd>
+
+                        <dt class="col-sm-4">Đang kinh doanh</dt>
+                        <dd class="col-sm-8">
+                            @(Model.DangKinhDoanh ? "Có" : "Không")
+                        </dd>
+                    </dl>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        Quay lại danh sách
+                    </a>
+                    <form asp-action="Delete" class="m-0">
+                        <input type="hidden" asp-for="MaSanPham" />
+                        <button type="submit" class="btn btn-danger">
+                            Xóa
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

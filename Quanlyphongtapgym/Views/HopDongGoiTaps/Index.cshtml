@@ -1,0 +1,122 @@
+﻿@model IEnumerable<Quanlyphongtapgym.Data.HopDongGoiTap>
+@using System.Linq
+
+@{
+    ViewData["Title"] = "Hợp đồng gói tập";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Danh sách hợp đồng gói tập</h5>
+            <a asp-controller="HopDongGoiTaps"
+               asp-action="Create"
+               class="btn btn-primary btn-sm">
+                + Thêm hợp đồng
+            </a>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="Index" method="get" class="mb-3">
+                <div class="row g-2">
+                    <div class="col-md-4">
+                        <input type="text" name="search" value="@ViewBag.Search"
+                               class="form-control" placeholder="Tên hoặc mã thẻ học viên" />
+                    </div>
+                    <div class="col-md-3">
+                        <select name="trangThai" class="form-select">
+                            <option value="">-- Tất cả trạng thái --</option>
+
+                            <option value="Đang hoạt động"
+                                    selected="@( (ViewBag.TrangThai as string) == "Đang hoạt động" )">
+                                Đang hoạt động
+                            </option>
+
+                            <option value="Hết hạn"
+                                    selected="@( (ViewBag.TrangThai as string) == "Hết hạn" )">
+                                Hết hạn
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-outline-secondary w-100" type="submit">
+                            Lọc
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Học viên</th>
+                            <th>Gói tập</th>
+                            <th>Ngày bắt đầu</th>
+                            <th>Ngày kết thúc</th>
+                            <th class="text-end">Tổng tiền</th>
+                            <th>Trạng thái</th>
+                            <th>Ngày tạo</th>
+                            <th class="text-end">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model.OrderByDescending(h => h.NgayTao))
+                            {
+                                <tr>
+                                    <td>@item.MaHocVienNavigation?.HoTen</td>
+                                    <td>@item.MaGoiTapNavigation?.TenGoiTap</td>
+                                    <td>@item.NgayBatDau.ToString("dd/MM/yyyy")</td>
+                                    <td>@item.NgayKetThuc.ToString("dd/MM/yyyy")</td>
+                                    <td class="text-end">
+                                        @item.TongTien.ToString("N0") đ
+                                    </td>
+                                    <td>
+                                        @if (item.TrangThai == "Đang hoạt động")
+                                        {
+                                            <span class="badge bg-success">Đang hoạt động</span>
+                                        }
+                                        else if (item.TrangThai == "Hết hạn")
+                                        {
+                                            <span class="badge bg-secondary">Hết hạn</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">@item.TrangThai</span>
+                                        }
+                                    </td>
+                                    <td>@item.NgayTao.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td class="text-end">
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a asp-action="Details" asp-route-id="@item.MaHopDong"
+                                               class="btn btn-outline-info">Chi tiết</a>
+                                            <a asp-action="Edit" asp-route-id="@item.MaHopDong"
+                                               class="btn btn-outline-primary">Sửa</a>
+                                            <a asp-action="Delete" asp-route-id="@item.MaHopDong"
+                                               class="btn btn-outline-danger">Xóa</a>
+                                            <a asp-action="InHopDong" asp-route-id="@item.MaHopDong"
+                                               class="btn btn-outline-secondary">
+                                                In HĐ
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8" class="text-center py-4 text-muted">
+                                    Chưa có hợp đồng nào.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

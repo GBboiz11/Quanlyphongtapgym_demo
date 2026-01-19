@@ -1,0 +1,46 @@
+﻿@model Quanlyphongtapgym.Data.LichLamViecNhanVien
+
+@{
+    ViewData["Title"] = "Chi tiết lịch làm việc";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white d-flex justify-content-between">
+                    <h5 class="mb-0">Chi tiết lịch làm việc</h5>
+                    <span>Mã lịch: @Model.MaLich</span>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Nhân viên</dt>
+                        <dd class="col-sm-8">
+                            @Model.MaNhanVienNavigation?.HoTen
+                            (@Model.MaNhanVienNavigation?.MaNhanVien)
+                        </dd>
+
+                        <dt class="col-sm-4">Ngày làm</dt>
+                        <dd class="col-sm-8">@Model.NgayLam.ToString("dd/MM/yyyy")</dd>
+
+                        <dt class="col-sm-4">Ca làm</dt>
+                        <dd class="col-sm-8">@Model.MaCa</dd>
+
+                        <dt class="col-sm-4">Ghi chú</dt>
+                        <dd class="col-sm-8">@Model.GhiChu</dd>
+                    </dl>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                        Quay lại danh sách
+                    </a>
+                    <a asp-action="Edit" asp-route-id="@Model.MaLich"
+                       class="btn btn-primary btn-sm">
+                        Chỉnh sửa
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

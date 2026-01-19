@@ -1,0 +1,92 @@
+﻿@model IEnumerable<Quanlyphongtapgym.Data.KhuyenMai>
+
+@{
+    ViewData["Title"] = "Khuyến mãi";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Danh sách khuyến mãi</h5>
+            <a asp-controller="KhuyenMais" asp-action="Create"
+               class="btn btn-primary btn-sm">
+                + Thêm khuyến mãi
+            </a>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Tên khuyến mãi</th>
+                            <th class="text-center">Giảm (%)</th>
+                            <th class="text-end">Giảm cố định</th>
+                            <th>Ngày bắt đầu</th>
+                            <th>Ngày kết thúc</th>
+                            <th class="text-center">Đang sử dụng</th>
+                            <th class="text-end">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.TenKhuyenMai</td>
+
+                                    <td class="text-center">
+                                        @(item.PhanTramGiam.HasValue
+                                            ? item.PhanTramGiam.Value.ToString("0") + "%"
+                                            : "")
+                                    </td>
+
+                                    <td class="text-end">
+                                        @(item.SoTienGiam.HasValue
+                                            ? item.SoTienGiam.Value.ToString("N0") + " đ"
+                                            : "-")
+                                    </td>
+
+                                    <td>@item.NgayBatDau.ToString("dd/MM/yyyy")</td>
+                                    <td>@item.NgayKetThuc.ToString("dd/MM/yyyy")</td>
+
+                                    <td class="text-center">
+                                        @if (item.DangSuDung)
+                                        {
+                                            <span class="badge bg-success">Đang sử dụng</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Ngưng</span>
+                                        }
+                                    </td>
+
+                                    <td class="text-end">
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a asp-action="Details" asp-route-id="@item.MaKhuyenMai"
+                                               class="btn btn-outline-info">Chi tiết</a>
+                                            <a asp-action="Edit" asp-route-id="@item.MaKhuyenMai"
+                                               class="btn btn-outline-primary">Sửa</a>
+                                            <a asp-action="Delete" asp-route-id="@item.MaKhuyenMai"
+                                               class="btn btn-outline-danger">Xóa</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center py-4 text-muted">
+                                    Chưa có khuyến mãi nào.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

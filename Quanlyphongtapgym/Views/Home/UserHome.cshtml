@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "Trang người dùng";
+    Layout = "~/Views/Shared/_Layout.cshtml";   // layout web bình thường, không phải admin
+}
+
+<div class="d-flex justify-content-center align-items-center"
+     style="min-height: calc(100vh - 120px);">
+    <div class="text-center">
+        <h2 class="mb-4">Chào mừng đến phòng tập GYM</h2>
+
+        <p class="text-muted mb-4">
+            Chọn chức năng bên dưới để thao tác.
+        </p>
+
+        <div class="d-flex justify-content-center gap-3">
+            <!-- Nút Học viên: dùng để tìm tên khi quên mã -->
+            <a asp-controller="HocViens"
+               asp-action="Index"
+               class="btn btn-outline-primary btn-lg px-4">
+                Học viên
+            </a>
+
+            <!-- Nút Điểm danh: nhập mã học viên / mã thẻ -->
+            <a asp-controller="DiemDanh"
+               asp-action="Index" 
+               class="btn btn-success btn-lg px-4">
+                Điểm danh
+            </a>
+        </div>
+    </div>
+</div>
